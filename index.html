@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MotherCare</title>
+<meta name="description" content="A pregnancy care website: daily care, week by week, symptoms, baby's movements and birth. A test project, not for real medical use.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito+Sans:wght@400;600;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="baby" viewBox="0 0 200 200">
+  <path d="M150 128C178 150 170 186 128 182" fill="none" stroke="#e58a7b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M72 78C34 98 26 150 62 174c30 20 74 14 88-10 10-18 0-34-18-34-14 0-18 8-30 2-12-6-6-26-2-40Z" fill="#c98058"/>
+  <path d="M72 78C34 98 26 150 62 174c10 7 22 10 34 11C58 160 54 118 84 84Z" fill="#a9623f"/>
+  <path d="M92 158c18-26 44-34 58-20 10 12-6 24-20 28" fill="none" stroke="#c98058" stroke-width="21" stroke-linecap="round"/>
+  <path d="M130 167c8 2 15 3 20 0" stroke="#c98058" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="106" cy="66" r="43" fill="#c98058"/>
+  <path d="M66 82A43 43 0 0 1 100 23c-18 14-24 40-12 62-8 4-16 2-22-3Z" fill="#a9623f"/>
+  <path d="M145 62c9 5 10 10 3 13Z" fill="#c98058"/>
+  <path d="M120 66q8 6 15 0" fill="none" stroke="#4b1030" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M130 88q6 2 9-2" fill="none" stroke="#4b1030" stroke-width="3" stroke-linecap="round"/>
+  <path d="M90 66c-8-6-14 4-7 11 3 3 7 2 8-1" fill="none" stroke="#8b4c2f" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M86 112c14 14 28 10 42-6" fill="none" stroke="#b9714b" stroke-width="16" stroke-linecap="round"/>
+ </symbol>
+</svg>
+
+<header>
+ <div class="top"><a class="logo" href="#home">MotherCare</a><a class="sos" href="#urgent">Urgent signs</a></div>
+ <nav aria-label="Main" id="nav"></nav>
+</header>
+<aside class="warn" aria-label="Warning"><strong>DO NOT FOLLOW IN REAL CASES</strong>This is just a test project based on information from WHO and NHS. Contact your doctor for any kind of information.</aside>
+
+<main>
+<section data-page="home">
+ <div class="band sun hero"><div class="wrap">
+  <div class="stackv">
+   <h1 tabindex="-1">What do you need help with today?</h1>
+   <p>Look up a symptom to see how urgent it is and what to do next.</p>
+   <form id="homeform" role="search"><input class="search" id="homesearch" type="search" placeholder="Try headache, bleeding, itching" aria-label="Search symptoms" autocomplete="off"></form>
+   <div class="chips" id="chips"></div>
+  </div>
+  <svg viewBox="0 0 600 620" role="img" aria-label="Illustration of a pregnant woman holding her bump, with her baby curled up inside">
+   <circle cx="330" cy="330" r="285" fill="var(--sunlit)"/>
+   <g fill="#1f7a5c"><path d="M52 620C20 520 30 430 78 380c26 70 22 160 4 240Z"/><path d="M96 620c-6-80 22-150 78-186 6 70-12 140-46 186Z" fill="#17634a"/><path d="M548 620c-14-60 0-120 40-160 20 60 14 120-8 160Z"/></g>
+   <circle cx="196" cy="92" r="46" fill="#2a0a1b"/>
+   <path d="M196 150c-10-70 40-116 100-104 46 10 62 40 56 70l-40 20-40 110-60-8c-10-26-12-56-16-88Z" fill="#2a0a1b"/>
+   <path d="M236 176c0 44-4 66-34 84l50 60 70-50c-16-12-22-28-20-54Z" fill="#9c5a3a"/>
+   <path d="M262 96c44-14 84 4 90 42 2 14 0 20 8 34 5 8 2 12-6 14 0 26-10 44-34 44-34 0-66-26-70-66-2-28 0-58 12-68Z" fill="#b8704a"/>
+   <path d="M244 160c-4-46 30-74 104-52-6-36-50-60-94-36-30 18-34 60-24 96Z" fill="#2a0a1b"/>
+   <path d="M250 160c-12-10-24 4-14 18 6 8 14 8 18 2" fill="#b8704a"/><circle cx="245" cy="190" r="6" fill="#ffc13b"/>
+   <path d="M316 152q11 9 24 2M326 204q10 4 18-4" fill="none" stroke="#3a0d25" stroke-width="4.5" stroke-linecap="round"/>
+   <path d="M306 134q14-9 28-3" fill="none" stroke="#2a0a1b" stroke-width="5" stroke-linecap="round"/>
+   <path d="M204 252c-54 18-78 70-78 150 0 90-10 150-22 218h390c22-34 38-76 34-122-6-66-62-108-130-118-12-46-34-92-86-116-22 24-70 26-108-12Z" fill="#c8183a"/>
+   <path d="M204 252c-54 18-78 70-78 150 0 90-10 150-22 218h110c-26-120-20-240 26-342-14-4-26-14-36-26Z" fill="#9b0f2c"/>
+   <circle cx="396" cy="500" r="112" fill="#ffd9a0"/><circle cx="396" cy="500" r="112" fill="none" stroke="#ffb3a0" stroke-width="9"/>
+   <use href="#baby" x="298" y="402" width="196" height="196"/>
+   <path d="M190 330c-26 90-20 170 40 224 44 38 104 62 176 64" fill="none" stroke="#b8704a" stroke-width="46" stroke-linecap="round"/>
+   <path d="M196 312c-26 60-34 116-20 164" fill="none" stroke="#e2415c" stroke-width="66" stroke-linecap="round"/>
+  </svg>
+ </div></div>
+
+ <div class="band wine"><div class="wrap two" id="mine"></div></div>
+
+ <div class="band"><div class="wrap stackv"><h2>Find your way around</h2><div class="go" id="go"></div></div></div>
+</section>
+
+<section data-page="urgent" hidden>
+ <div class="band redband"><div class="wrap stackv">
+  <h1 tabindex="-1">Get medical care straight away for any of these</h1>
+  <p>They can be signs of a life-threatening problem, during pregnancy or in the year after birth. Say that you are pregnant, or when you gave birth.</p>
+  <p class="big" id="sosnum"></p><p id="soswhere"></p>
+  <ul class="signs" id="signs"></ul>
+  <p>The list doesn't cover everything. If something feels wrong, call.</p>
+ </div></div>
+ <div class="band"><div class="wrap two">
+  <div class="stackv"><h2>Call an ambulance when</h2><ul>
+   <li>bleeding is heavy, or comes with severe tummy or shoulder pain</li><li>you faint, or feel about to</li><li>you have chest pain or can't get your breath</li><li>you have a strong urge to push and think the baby is coming now</li></ul></div>
+  <div class="stackv"><h2>Numbers for your country</h2><div class="field"><label for="country2">Country</label><select id="country2" class="country"></select></div><p id="numbers"></p></div>
+ </div></div>
+</section>
+
+<section data-page="daily" hidden>
+ <div class="band sun"><div class="wrap two">
+  <div class="stackv"><h1 tabindex="-1">Daily care</h1><p>Seven small things that look after you and your baby. The list starts fresh each morning.</p><p class="big" id="dailycount" aria-live="polite"></p></div>
+  <ul class="checks" id="checks"></ul>
+ </div></div>
+ <div class="band"><div class="wrap stackv"><h2>What to eat, limit and avoid</h2><div class="three" id="food"></div>
+  <p class="small">Ate something on the avoid list? A small amount is unlikely to harm your baby if you didn't become ill. If you feel unwell, call your doctor. Source: <a href="https://www.nhs.uk/pregnancy/keeping-well/foods-to-avoid/">NHS foods to avoid</a>.</p></div></div>
+ <div class="band tint"><div class="wrap two">
+  <div class="stackv"><h2>Supplements</h2><ul>
+   <li><b>Folic acid:</b> 400 micrograms a day from before pregnancy until 12 weeks. Some women need a higher dose on prescription, including those with diabetes, those who take epilepsy medicine, and those with a family history of neural tube defects.</li>
+   <li><b>Iron with folic acid:</b> the World Health Organization recommends 30 to 60 mg of iron daily through pregnancy. Some countries only give iron if a blood test is low, so follow your own clinic.</li>
+   <li><b>Vitamin D:</b> 10 micrograms a day is the UK advice from September to March, or all year if you get little sun.</li>
+   <li><b>Avoid vitamin A:</b> no cod liver oil and nothing containing retinol.</li></ul>
+   <p class="small">Ask your doctor or midwife before you start or stop any medicine. Sources: <a href="https://www.nhs.uk/pregnancy/keeping-well/vitamins-supplements-and-nutrition/">NHS</a>, <a href="https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience">WHO</a>.</p></div>
+  <div class="stackv"><h2>Moving and resting</h2><ul>
+   <li>Aim for 150 minutes of moderate activity a week. If you're new to it, start with 10 minutes a day.</li>
+   <li>Walking, swimming and pregnancy yoga are good choices. Stop if you feel unwell or too hot.</li>
+   <li>Avoid contact sports, scuba diving and anything with a risk of falling. In later pregnancy, don't lie flat on your back for more than a few minutes.</li>
+   <li><b>After 28 weeks, go to sleep on your side.</b> Falling asleep on your back is linked to a higher risk of stillbirth. If you wake on your back, just roll onto your side again.</li></ul>
+   <p class="small">Sources: <a href="https://www.nhs.uk/pregnancy/keeping-well/exercise/">NHS exercise</a>, <a href="https://www.nhs.uk/pregnancy/common-symptoms/tiredness/">NHS sleep</a>.</p></div>
+ </div></div>
+</section>
+
+<section data-page="weeks" hidden>
+ <div class="band sun"><div class="wrap two">
+  <div class="stackv"><h1 tabindex="-1">Week by week</h1>
+   <p class="big" id="wk" aria-live="polite"></p><p id="wktri"></p>
+   <div class="slider"><button class="round" id="wkm" aria-label="Previous week">−</button><input type="range" id="wkr" min="1" max="42" aria-label="Week of pregnancy"><button class="round" id="wkp" aria-label="Next week">+</button></div>
+   <h2>Your baby</h2><p id="wkbaby"></p><h2>For you</h2><p id="wkyou"></p></div>
+  <div class="weekpic"><svg viewBox="0 0 400 400" role="img" aria-label="Illustration of the baby in the womb at this week"><circle cx="200" cy="200" r="190" fill="#c8183a"/><circle cx="200" cy="200" r="164" fill="#ffd9a0"/><g id="wkpic"></g></svg><p class="small" style="text-align:center;margin:10px auto 0">Drawing only, not to scale.</p></div>
+ </div></div>
+ <div class="band"><div class="wrap stackv"><h2>The big steps</h2><p>The World Health Organization recommends at least eight check-ups. Your clinic may use a different timetable, so go by theirs.</p><ol class="steps" id="steps"></ol>
+ <p class="small">Sources: <a href="https://www.who.int/news/item/07-11-2016-new-guidelines-on-antenatal-care-for-a-positive-pregnancy-experience">WHO antenatal care</a>, <a href="https://medlineplus.gov/ency/article/002398.htm">MedlinePlus fetal development</a>, <a href="https://bcuhb.nhs.wales/health-advice/vaccinations/vaccinations-for-pregnant-women">NHS Wales vaccines in pregnancy</a>.</p></div></div>
+</section>
+
+<section data-page="symptoms" hidden>
+ <div id="symlist">
+  <div class="band sun"><div class="wrap stackv"><h1 tabindex="-1">Pain and other symptoms</h1><p>Choose what you're feeling. Each page starts with when to get help.</p><input class="search" id="symsearch" type="search" placeholder="Search symptoms" aria-label="Search symptoms" autocomplete="off"></div></div>
+  <div class="band"><div class="wrap list" id="symitems"></div></div>
+ </div>
+ <div id="symone" class="band" hidden></div>
+</section>
+
+<section data-page="movements" hidden>
+ <div class="band redband"><div class="wrap stackv"><h1 tabindex="-1">Moving less than usual? Call now.</h1>
+  <p>Call your maternity unit immediately if your baby is moving less, has stopped, or the usual pattern has changed. Don't wait until tomorrow, even in the middle of the night.</p><p class="call unit"></p></div></div>
+ <div class="band"><div class="wrap two">
+  <div class="stackv"><h2>What to expect</h2><ul>
+   <li>Most women first feel movement between 16 and 24 weeks. With a first baby it may be after 20 weeks.</li>
+   <li>It can feel like a flutter, a swirl, a roll or a kick.</li>
+   <li>If you've felt nothing by 24 weeks, tell your midwife or doctor.</li>
+   <li>There is no normal number of kicks. What matters is your own baby's usual pattern.</li>
+   <li>Movements should carry on right up to labour and during it.</li>
+   <li>Don't check with a home heartbeat monitor. Hearing a heartbeat doesn't mean your baby is well.</li></ul>
+   <p class="small">Source: <a href="https://www.nhs.uk/pregnancy/keeping-well/your-babys-movements/">NHS your baby's movements</a>.</p></div>
+  <div class="stackv"><h2>Movement diary</h2><p>Tap when you feel your baby move, to learn when they're usually active. You don't have to record every one.</p>
+   <button class="tap" id="tap">I felt a movement</button>
+   <div class="chips"><button class="btn" id="undo">Undo last</button></div>
+   <p id="last" aria-live="polite"></p>
+   <div id="diary"></div><div class="hours"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+   <p class="small"><b>This diary can't tell you whether your baby is well.</b> If you're worried, call, whatever it shows.</p></div>
+ </div></div>
+</section>
+
+<section data-page="birth" hidden>
+ <div class="band sun"><div class="wrap two">
+  <div class="stackv"><h1 tabindex="-1">Birth and after</h1><p>Signs that labour may be starting:</p><ul>
+   <li>contractions that get longer, stronger and closer together</li><li>a “show”, when pink, jelly-like mucus comes away</li><li>your waters breaking, as a gush or a trickle</li><li>backache, or an urge to go to the toilet</li></ul>
+   <p>Practice contractions, called Braxton Hicks, are irregular and don't build up.</p></div>
+  <div class="stackv"><h2>When to call</h2><p><b>Call your maternity unit</b> when contractions are regular and 5 minutes apart or closer, or whenever you're unsure.</p>
+   <p><b>Call straight away, day or night, if:</b></p><ul><li>your waters break</li><li>you are bleeding</li><li>your baby is moving less than usual</li><li>you're under 37 weeks and might be in labour</li><li>a contraction lasts longer than 2 minutes, or you have 6 or more in 10 minutes</li></ul>
+   <p class="call unit"></p></div>
+ </div></div>
+ <div class="band"><div class="wrap stackv"><h2>Hospital bag</h2><p>Have it ready by about 36 weeks. <span id="bagcount" aria-live="polite"></span></p><div class="three" id="bag"></div></div></div>
+ <div class="band tint"><div class="wrap two">
+  <div class="stackv"><h2>The first weeks after birth</h2><ul>
+   <li>Bleeding is normal and usually stops within 6 to 8 weeks.</li><li>Tummy cramps as your womb shrinks are normal, especially while breastfeeding.</li><li>Feeling tearful in the first week is common. If low mood lasts or gets worse, <a href="#s-mood">get support</a>.</li><li>Start with gentle exercise. Wait for your 6 to 8 week check before anything high impact.</li></ul></div>
+  <div class="stackv"><h2>Get help after birth</h2><p><b>Call an ambulance</b> if bleeding is sudden and very heavy, or you feel faint, dizzy or your heart is pounding.</p><p><b>Call your doctor straight away</b> if you soak more than one pad an hour, pass large clots, have a temperature of 38°C (100.4°F) or higher, have foul-smelling discharge, or have worsening tummy pain or a painful, swollen leg.</p>
+   <p class="small">Sources: <a href="https://www.nhs.uk/pregnancy/labour-and-birth/signs-of-labour/signs-that-labour-has-begun/">NHS labour</a>, <a href="https://www.nhs.uk/pregnancy/labour-and-birth/after-the-birth/early-days/">NHS early days</a>, <a href="https://www.cdc.gov/hearher/maternal-warning-signs/">CDC warning signs</a>.</p></div>
+ </div></div>
+</section>
+
+<section data-page="doctor" hidden>
+ <div class="band sun"><div class="wrap wip">
+  <div class="stackv"><span class="badge">Work in progress</span><h1 tabindex="-1">Contact a doctor</h1>
+   <p>This page isn't ready yet. It will let you reach doctors through MotherCare, but only once they have agreed to be listed here.</p><p><b>You can't contact a doctor from this page today.</b> If you need help now, use the numbers below.</p></div>
+  <svg viewBox="0 0 340 300" aria-hidden="true"><ellipse cx="170" cy="282" rx="130" ry="12" fill="#00000022"/><path d="M92 60v88a62 62 0 0 0 124 0V60" fill="none" stroke="var(--on)" stroke-width="16" stroke-linecap="round"/><path d="M92 60h22M216 60h-22" stroke="var(--on)" stroke-width="16" stroke-linecap="round"/><path d="M154 210v12a50 50 0 0 0 100 0v-26" fill="none" stroke="#c8183a" stroke-width="14"/><circle cx="254" cy="170" r="30" fill="#c8183a"/><circle cx="254" cy="170" r="15" fill="#ffd9a0"/></svg>
+ </div></div>
+ <div class="band"><div class="wrap two">
+  <div class="stackv"><h2>In an emergency</h2><p id="docnum"></p><p><a href="#urgent">See the urgent warning signs</a></p></div>
+  <div class="stackv"><h2>Your own maternity unit</h2><p class="unit"></p></div>
+ </div></div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap two"><div class="stackv"><span class="logo">MotherCare</span><p>General information to help you decide what to do next. It doesn't replace your doctor or midwife, and it can't diagnose you.</p></div>
+<div class="stackv"><p>Guidance is summarised from the NHS, the World Health Organization, the US Centers for Disease Control and Prevention, and MedlinePlus, as checked in December 2026. None of them has reviewed or endorsed this site.</p><p>What you enter stays in this browser on this device.</p></div></div></footer>
+
+<script src="script.js"></script>
+</body>
+</html>
